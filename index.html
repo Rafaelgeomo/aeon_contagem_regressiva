@@ -6,9 +6,9 @@
   <meta name="theme-color" content="#f8f5ef">
   <meta name="description" content="Falta pouco para a primeira confraternização da Aeon Growth. Um brinde ao sonho que virou equipe!">
   <title>Confra Aeon 2026 — Contagem regressiva</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=mural">
   <script src="countdown.js" defer></script>
-  <script src="party.js" defer></script>
+  <script src="party.js?v=mural" defer></script>
 </head>
 <body>
   <header class="masthead wrap">
@@ -118,16 +118,26 @@
       <div class="studio-copy">
         <p class="eyebrow">DIRETO PRO GRUPO</p>
         <h2 id="studio-title">Isso vai virar <em>figurinha.</em></h2>
-        <p>Sorteie uma frase com a cara da Aeon e baixe pra mandar pra galera.</p>
-        <div class="studio-actions">
-          <button type="button" id="shuffle">Sortear figurinha <span aria-hidden="true">⤨</span></button>
-          <a class="download" id="download-sticker" download="figurinha-confra-aeon.png" hidden>Baixar PNG <span aria-hidden="true">↓</span></a>
+        <p>Tem retrato do time, piada do mural e as clássicas da Confra. Escolha a sua ou deixe a sorte decidir.</p>
+        <div class="sticker-controls" hidden>
+          <fieldset class="collections">
+            <legend>Coleção</legend>
+            <label><input type="radio" name="sticker-collection" value="equipe" checked><span>Time</span></label>
+            <label><input type="radio" name="sticker-collection" value="mural"><span>Memes do mural</span></label>
+            <label><input type="radio" name="sticker-collection" value="classicas"><span>Clássicas</span></label>
+          </fieldset>
+          <label class="sticker-picker" for="sticker-picker">Escolher figurinha</label>
+          <select id="sticker-picker"></select>
+          <div class="studio-actions">
+            <button type="button" id="shuffle">Sortear figurinha <span aria-hidden="true">⤨</span></button>
+            <a class="download" id="download-sticker" download hidden>Baixar PNG <span aria-hidden="true">↓</span></a>
+          </div>
         </div>
         <p id="sticker-message" class="sr-only" role="status"></p>
         <noscript><p>Ative o JavaScript para sortear e baixar as figurinhas.</p></noscript>
       </div>
       <div class="studio-preview">
-        <canvas id="sticker-canvas" width="512" height="512" role="img" aria-label="Figurinha da Confra Aeon"></canvas>
+        <canvas id="sticker-canvas" width="512" height="512" role="img" aria-label="Figurinha da Confra Aeon" hidden></canvas>
       </div>
     </section>
     <section class="toast" aria-labelledby="toast-title">

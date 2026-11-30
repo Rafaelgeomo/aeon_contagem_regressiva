@@ -155,11 +155,35 @@ figcaption span + span { font-size: 1.45rem; line-height: 1; }
   transform: rotate(-3deg);
   filter: drop-shadow(7px 10px 0 #1b0c2c);
 }
-.studio-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem 1.1rem; margin-top: 1.35rem; }
-.studio-actions button { background: #e8ff83; color: #241340; }
+.studio-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem; margin-top: 1.35rem; }
+.studio-actions button { padding-inline: .95rem; background: #e8ff83; color: #241340; }
 .studio-actions button:hover { background: #f1ffb0; }
 .studio-actions :focus-visible { outline-color: #e8ff83; }
 .download { color: #faf4ff; font-size: .94rem; font-weight: 800; text-underline-offset: .27rem; }
+.sticker-controls { margin-top: 1.25rem; }
+.collections { display: flex; flex-wrap: wrap; gap: .45rem; min-width: 0; padding: 0; border: 0; margin: 0 0 1rem; }
+.collections legend, .sticker-picker { margin-bottom: .5rem; color: #dfcff1; font-size: .79rem; font-weight: 800; }
+.collections label { position: relative; cursor: pointer; }
+.collections input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.collections span { display: block; border: 1px solid #9877b0; border-radius: 99px; padding: .48rem .75rem; font-size: .83rem; font-weight: 700; }
+.collections input:checked + span { background: #e1cbff; border-color: #e1cbff; color: #271342; }
+.collections input:focus-visible + span { outline: 2px solid #e8ff83; outline-offset: 3px; }
+.sticker-picker { display: block; }
+#sticker-picker {
+  display: block;
+  width: min(100%, 19rem);
+  padding: .65rem .85rem;
+  border: 1px solid #a58cbb;
+  border-radius: .4rem;
+  color: #faf4ff;
+  background: #422367;
+  color-scheme: dark;
+  font: inherit;
+}
+#sticker-picker:focus-visible { outline-color: #e8ff83; }
+.studio canvas.is-mural { width: min(100%, 26rem); }
+.studio canvas[aria-busy="true"] { opacity: .65; }
+.studio canvas[hidden] { display: none; }
 .toast { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 1.5rem; padding: clamp(1.25rem, 3vw, 2.5rem); background: #ebe0fb; border-radius: .6rem; }
 .sun { color: var(--purple); font-size: clamp(2.5rem, 6vw, 4.5rem); line-height: 1; }
 .toast h2 { margin: 0 0 .35rem; font-size: clamp(1.75rem, 3.5vw, 3rem); letter-spacing: -.04em; }
