@@ -8,11 +8,16 @@
   <title>Confra Aeon 2026 — Contagem regressiva</title>
   <link rel="stylesheet" href="style.css">
   <script src="countdown.js" defer></script>
+  <script src="party.js" defer></script>
 </head>
 <body>
   <header class="masthead wrap">
     <a href="./" class="brand"><span aria-hidden="true">✳</span> AEON <b>GROWTH</b></a>
-    <span class="edition">ITUPEVA, SP <span aria-hidden="true">✦</span> DEZ. 2026</span>
+    <nav class="nav" aria-label="Nesta página">
+      <a href="#cardapio">Cardápio</a>
+      <a href="#brinde">Brinde</a>
+      <a href="#figurinhas">Figurinhas</a>
+    </nav>
   </header>
   <main class="wrap">
     <section class="hero" aria-labelledby="headline">
@@ -33,10 +38,97 @@
         <p class="date"><span aria-hidden="true">◷</span> <time datetime="2026-12-05T12:00:00-03:00">Sábado, 5 de dezembro, às 12h</time><small>Horário de Brasília</small></p>
       </div>
       <figure class="postcard">
-        <div class="pool"><img src="piscina.webp" alt="Boia roxa flutuando em uma piscina azul" width="1200" height="800"></div>
-        <span class="sticker" aria-hidden="true">✦<br>Modo<br>piscina</span>
-        <figcaption><span>UM FIM DE SEMANA PRA GUARDAR.</span><span aria-hidden="true">♡</span></figcaption>
+        <div class="pool">
+          <button class="buoy" id="buoy" type="button" aria-label="Girar a boia Salve-se quem puder">
+            <img src="boia.webp" alt="" width="800" height="800" fetchpriority="high">
+          </button>
+          <span class="sticker" aria-hidden="true">✦<br>Gire<br>a boia</span>
+        </div>
+        <figcaption><span id="buoy-message" role="status">UM FIM DE SEMANA PRA GUARDAR.</span><span aria-hidden="true">♡</span></figcaption>
       </figure>
+    </section>
+    <div class="party-grid">
+      <section class="menu" id="cardapio" aria-labelledby="menu-title">
+        <p class="eyebrow">BUFFET ÀS 12H</p>
+        <h2 id="menu-title">Briefing do <em>prato.</em></h2>
+        <div class="menu-list">
+          <details name="cardapio" open>
+            <summary>Entradas</summary>
+            <ul>
+              <li>Batata calabresa com cheddar e bacon</li>
+              <li>Mini pastéis com caldo de cana</li>
+              <li>Dadinho de tapioca com geleia apimentada</li>
+            </ul>
+          </details>
+          <details name="cardapio">
+            <summary>Carnes do churrasco</summary>
+            <ul>
+              <li>Picanha</li>
+              <li>Fraldinha</li>
+              <li>Contra-filé</li>
+              <li>Isca de sobrecoxa</li>
+              <li>Linguiça toscana</li>
+              <li>Linguiça apimentada</li>
+              <li>Pão de alho</li>
+            </ul>
+          </details>
+          <details name="cardapio">
+            <summary>Acompanhamentos</summary>
+            <ul>
+              <li>Arroz branco</li>
+              <li>Batata frita</li>
+              <li>Feijão tropeiro</li>
+              <li>Vinagrete</li>
+              <li>Maionese</li>
+              <li>Farofa tradicional</li>
+              <li>Salada de penne ao pesto com tomate-cereja e manjericão</li>
+              <li>Molho de mostarda e mel</li>
+              <li>Molho de alho</li>
+            </ul>
+          </details>
+          <details name="cardapio">
+            <summary>Bebidas</summary>
+            <ul>
+              <li>Suco</li>
+              <li>Refrigerante normal e zero</li>
+              <li>Água</li>
+              <li>Chopp gelado</li>
+              <li>Gin</li>
+            </ul>
+            <p>Se quiser outra bebida, pode levar a sua.</p>
+          </details>
+          <details name="cardapio">
+            <summary>À noite</summary>
+            <p>Hamburgada pra fechar o dia.</p>
+          </details>
+        </div>
+      </section>
+      <section class="gift" id="brinde" aria-labelledby="gift-title">
+        <div class="gift-art">
+          <img src="copo.webp" alt="Copo térmico roxo da Confra Aeon 2026, com gravação prateada" width="550" height="550" loading="lazy">
+        </div>
+        <div class="gift-copy">
+          <p class="eyebrow">BRINDE DA PRIMEIRA CONFRA</p>
+          <h2 id="gift-title">O copo que <em>passou no briefing.</em></h2>
+          <p>Roxo da Aeon, térmico e aprovado sem ajustes. Pode colocar gelo.</p>
+        </div>
+      </section>
+    </div>
+    <section class="studio" id="figurinhas" aria-labelledby="studio-title">
+      <div class="studio-copy">
+        <p class="eyebrow">DIRETO PRO GRUPO</p>
+        <h2 id="studio-title">Isso vai virar <em>figurinha.</em></h2>
+        <p>Sorteie uma frase com a cara da Aeon e baixe pra mandar pra galera.</p>
+        <div class="studio-actions">
+          <button type="button" id="shuffle">Sortear figurinha <span aria-hidden="true">⤨</span></button>
+          <a class="download" id="download-sticker" download="figurinha-confra-aeon.png" hidden>Baixar PNG <span aria-hidden="true">↓</span></a>
+        </div>
+        <p id="sticker-message" class="sr-only" role="status"></p>
+        <noscript><p>Ative o JavaScript para sortear e baixar as figurinhas.</p></noscript>
+      </div>
+      <div class="studio-preview">
+        <canvas id="sticker-canvas" width="512" height="512" role="img" aria-label="Figurinha da Confra Aeon"></canvas>
+      </div>
     </section>
     <section class="toast" aria-labelledby="toast-title">
       <span aria-hidden="true" class="sun">✺</span>
