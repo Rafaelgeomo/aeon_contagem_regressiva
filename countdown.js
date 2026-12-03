@@ -1,5 +1,60 @@
 const eventTime = Date.parse(document.querySelector('time').dateTime);
 const clockTitle = document.querySelector('#clock-title');
+const headlineStart = document.querySelector('#headline-start');
+const headlineEnd = document.querySelector('#headline-end');
+const dedication = document.querySelector('#dedication');
+const brasiliaDate = new Intl.DateTimeFormat('pt-BR', {
+  timeZone: 'America/Sao_Paulo', year: 'numeric', month: 'numeric', day: 'numeric',
+});
+
+function calendarDay(timestamp) {
+  const parts = Object.fromEntries(brasiliaDate.formatToParts(timestamp).map(({ type, value }) => [type, value]));
+  return Date.UTC(Number(parts.year), Number(parts.month) - 1, Number(parts.day));
+}
+
+const eventDay = calendarDay(eventTime);
+const countdownCopy = {
+  theme: 'countdown', start: headlineStart.textContent, end: headlineEnd.textContent,
+  message: dedication.textContent, clock: clockTitle.textContent,
+};
+const finalDays = [
+  {
+    theme: 'today', start: 'É', end: 'hoje!',
+    message: 'Ao meio-dia, a gente brinda à primeira Confra da Aeon. O resto vai parar no grupo em forma de figurinha.',
+    clock: 'O PRIMEIRO BRINDE É AO MEIO-DIA',
+  },
+  {
+    theme: 'tomorrow', start: 'É', end: 'amanhã!',
+    message: 'O sonho que virou equipe vai virar festa. Amanhã, até o briefing vem de roupa de piscina.',
+    clock: 'ÚLTIMAS HORAS ATÉ A ESTREIA',
+  },
+  {
+    theme: 'two-days', start: 'Faltam', end: '2 dias.',
+    message: 'Há sonhos que a gente guarda. Esse cresceu, virou equipe e merece um brinde.',
+    clock: 'CONTAGEM ATÉ O PRIMEIRO BRINDE',
+  },
+];
+const celebration = {
+  theme: 'celebration', start: 'Começou', end: 'a Confra!',
+  message: 'A primeira Confra da Aeon é nossa. Levanta o copo e guarda esse momento. À primeira de muitas!',
+  clock: 'CHEGOU A HORA DE CELEBRAR!',
+};
+
+let currentMoment;
+
+function updateMessage(now) {
+  const daysUntilEvent = (eventDay - calendarDay(now)) / 86_400_000;
+  const moment = now >= eventTime ? celebration : (finalDays[daysUntilEvent] ?? countdownCopy);
+  if (moment === currentMoment) return;
+
+  document.documentElement.dataset.confraPhase = moment.theme;
+  headlineStart.textContent = moment.start;
+  headlineEnd.textContent = moment.end;
+  dedication.textContent = moment.message;
+  clockTitle.textContent = moment.clock;
+  currentMoment = moment;
+}
+
 const units = [
   ['days', 86400, Infinity],
   ['hours', 3600, 24],
@@ -12,7 +67,10 @@ const units = [
 let timer;
 
 function updateCountdown() {
-  const milliseconds = eventTime - Date.now();
+  const now = Date.now();
+  updateMessage(now);
+
+  const milliseconds = eventTime - now;
   const remaining = Math.max(0, Math.ceil(milliseconds / 1000));
   for (const { element, divisor, cycle } of units) {
     const value = Math.floor(remaining / divisor) % cycle;
@@ -20,14 +78,8 @@ function updateCountdown() {
     if (element.textContent !== formatted) element.textContent = formatted;
   }
 
-  if (remaining === 0) {
-    clearTimeout(timer);
-    clockTitle.textContent = 'CHEGOU A HORA DE CELEBRAR!';
-    return;
-  }
-
   clearTimeout(timer);
-  timer = setTimeout(updateCountdown, milliseconds % 1000 || 1000);
+  if (remaining > 0) timer = setTimeout(updateCountdown, milliseconds % 1000 || 1000);
 }
 
 updateCountdown();
