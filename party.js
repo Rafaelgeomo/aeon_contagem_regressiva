@@ -1,5 +1,6 @@
 const buoy = document.querySelector('#buoy');
 const buoyMessage = document.querySelector('#buoy-message');
+const poolRipple = document.querySelector('.pool-ripple');
 const quips = [
   'O cronograma afundou. A gente tá boiando.',
   'Tá no mudo? Aqui só se estiver debaixo d’água.',
@@ -9,6 +10,7 @@ const quips = [
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 let quipIndex = 0;
 let buoySpin;
+let rippleAnimation;
 
 buoy.addEventListener('click', () => {
   buoyMessage.textContent = quips[quipIndex];
@@ -20,6 +22,13 @@ buoy.addEventListener('click', () => {
     { transform: 'rotate(-9deg)' },
     { transform: 'rotate(351deg)' },
   ], { duration: 630, easing: 'cubic-bezier(.2,.75,.36,1)' });
+
+  rippleAnimation?.cancel();
+  rippleAnimation = poolRipple.animate([
+    { transform: 'scale(.62)', opacity: 0 },
+    { opacity: .8, offset: .25 },
+    { transform: 'scale(1.55)', opacity: 0 },
+  ], { duration: 950, easing: 'ease-out' });
 });
 
 const collections = {

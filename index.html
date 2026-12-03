@@ -6,9 +6,9 @@
   <meta name="theme-color" content="#f8f5ef">
   <meta name="description" content="Falta pouco para a primeira confraternização da Aeon Growth. Um brinde ao sonho que virou equipe!">
   <title>Confra Aeon 2026 — Contagem regressiva</title>
-  <link rel="stylesheet" href="style.css?v=reta-final">
-  <script src="countdown.js?v=reta-final" defer></script>
-  <script src="party.js?v=mural" defer></script>
+  <link rel="stylesheet" href="style.css?v=esquenta">
+  <script src="countdown.js?v=esquenta" defer></script>
+  <script src="party.js?v=esquenta" defer></script>
 </head>
 <body>
   <header class="masthead wrap">
@@ -37,10 +37,15 @@
           </div>
           <noscript><p>Ative o JavaScript para acompanhar a contagem.</p></noscript>
         </section>
-        <p class="date"><span aria-hidden="true">◷</span> <time datetime="2026-12-05T12:00:00-03:00">Sábado, 5 de dezembro, às 12h</time><small>Horário de Brasília</small></p>
+        <div class="hero-footer">
+          <p class="date"><span aria-hidden="true">◷</span> <time datetime="2026-12-05T12:00:00-03:00">Sábado, 5 de dezembro, às 12h</time><small>Horário de Brasília</small></p>
+          <button type="button" id="party-burst" hidden>Soltar confete <span aria-hidden="true">✦</span></button>
+        </div>
+        <p class="party-reaction" id="party-reaction" role="status"></p>
       </div>
       <figure class="postcard">
         <div class="pool">
+          <span class="pool-ripple" aria-hidden="true"></span>
           <button class="buoy" id="buoy" type="button" aria-label="Girar a boia Salve-se quem puder">
             <img src="boia.webp" alt="" width="800" height="800" fetchpriority="high">
           </button>
@@ -153,5 +158,6 @@
     </section>
   </main>
   <footer class="wrap">AEON GROWTH <span aria-hidden="true">✦</span> CONFRA 2026</footer>
+  <div class="confetti-layer" aria-hidden="true"></div>
 </body>
 </html>
